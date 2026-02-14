@@ -1,0 +1,476 @@
+/* ================= VARIABLES ================= */
+:root {
+    --bg-teal: #008080;
+    --win-gray: #c0c0c0;
+    --win-blue: #000080;
+    --win-dark-gray: #808080;
+    --text-black: #000000;
+    --white: #ffffff;
+    --shadow-light: #dfdfdf;
+    --shadow-dark: #808080;
+    --shadow-black: #000000;
+}
+
+/* ================= BASIC RESET ================= */
+* {
+    box-sizing: border-box;
+    user-select: none;
+    /* Prevents text highlighting when dragging windows */
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'VT323', monospace;
+    background-color: var(--bg-teal);
+    /* Fallback Color */
+    font-size: 18px;
+    cursor: default;
+}
+
+/* ================= BACKGROUND STYLES ================= */
+
+/* 1. Dithered Pattern (Static) */
+.bg-dither {
+    background-image:
+        linear-gradient(45deg, #aaa 25%, transparent 25%, transparent 75%, #aaa 75%, #aaa),
+        linear-gradient(45deg, #aaa 25%, transparent 25%, transparent 75%, #aaa 75%, #aaa);
+    background-color: #eee;
+    background-size: 4px 4px;
+    background-position: 0 0, 2px 2px;
+}
+
+/* 2. Cyber Grid (Animated) */
+@keyframes gridMove {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 40px 40px;
+    }
+}
+
+.bg-animated {
+    background-color: #000022;
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 3s linear infinite;
+}
+
+/* ================= UI UTILITIES (BEVELS) ================= */
+.outset {
+    background-color: var(--win-gray);
+    border-top: 2px solid var(--white);
+    border-left: 2px solid var(--white);
+    border-right: 2px solid var(--shadow-black);
+    border-bottom: 2px solid var(--shadow-black);
+    box-shadow: 1px 1px 0px var(--shadow-dark) inset, -1px -1px 0px var(--shadow-light) inset;
+}
+
+.inset {
+    background-color: var(--white);
+    border-top: 2px solid var(--shadow-dark);
+    border-left: 2px solid var(--shadow-dark);
+    border-right: 2px solid var(--white);
+    border-bottom: 2px solid var(--white);
+    box-shadow: inset 1px 1px 0px var(--shadow-black), inset -1px -1px 0px var(--shadow-light);
+}
+
+/* ================= DESKTOP ICONS ================= */
+.desktop {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: calc(100% - 40px);
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+.icon {
+    width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    text-shadow: 1px 1px 0px black;
+}
+
+.icon-img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+}
+
+.icon:active .icon-img {
+    filter: brightness(0.5);
+}
+
+.icon.selected .icon-img {
+    filter: sepia(100%) hue-rotate(180deg) saturate(300%);
+}
+
+.icon.selected .icon-text {
+    background-color: var(--win-blue);
+    border: 1px dotted white;
+}
+
+.icon-text {
+    padding: 2px 4px;
+    text-align: center;
+}
+
+/* ================= WINDOW SYSTEM ================= */
+@keyframes openWin {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.window {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    z-index: 10;
+    animation: openWin 0.15s ease-out;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+}
+
+.title-bar {
+    background: linear-gradient(90deg, var(--win-blue), #1084d0);
+    padding: 4px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+}
+
+/* Gray title bar for inactive windows */
+.window.inactive .title-bar {
+    background: linear-gradient(90deg, var(--win-dark-gray), #b0b0b0);
+}
+
+.title-bar-text {
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.title-bar-controls button {
+    width: 20px;
+    height: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 12px;
+    font-weight: bold;
+    background: var(--win-gray);
+    border: 1px solid transparent;
+    box-shadow: inset 1px 1px white, inset -1px -1px black;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title-bar-controls button:active {
+    box-shadow: inset 1px 1px black, inset -1px -1px white;
+    transform: translate(1px, 1px);
+}
+
+.window-body {
+    margin-top: 2px;
+    padding: 10px;
+    color: black;
+    font-size: 20px;
+    background-color: var(--win-gray);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= APP SPECIFIC STYLES ================= */
+
+/* Minesweeper */
+.minesweeper-header {
+    display: flex;
+    justify-content: space-between;
+    background: #c0c0c0;
+    padding: 5px;
+    margin-bottom: 5px;
+    border: 2px solid #808080;
+    border-right-color: white;
+    border-bottom-color: white;
+}
+
+.mine-counter {
+    background: black;
+    color: red;
+    font-family: 'Courier New', monospace;
+    font-size: 24px;
+    padding: 0 5px;
+    border: 1px solid #808080;
+}
+
+.mine-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 25px);
+    border: 3px solid #808080;
+    border-right-color: white;
+    border-bottom-color: white;
+}
+
+.mine-cell {
+    width: 25px;
+    height: 25px;
+    background: #c0c0c0;
+    border: 2px solid white;
+    border-right-color: #808080;
+    border-bottom-color: #808080;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mine-cell.revealed {
+    border: 1px solid #808080;
+    border-width: 1px 0 0 1px;
+    background: #d0d0d0;
+}
+
+.mine-cell.mine {
+    background: red;
+}
+
+.c1 {
+    color: blue;
+}
+
+.c2 {
+    color: green;
+}
+
+.c3 {
+    color: red;
+}
+
+.c4 {
+    color: darkblue;
+}
+
+/* Paint */
+.paint-canvas {
+    background: white;
+    cursor: crosshair;
+}
+
+.color-btn {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #808080;
+    border-right-color: white;
+    border-bottom-color: white;
+    cursor: pointer;
+}
+
+.color-btn.active {
+    border: 2px solid white;
+    border-right-color: #808080;
+    border-bottom-color: #808080;
+    outline: 1px solid black;
+}
+
+/* Notepad */
+textarea.notepad-area {
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: none;
+    outline: none;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    padding: 5px;
+    background: white;
+    color: black;
+    box-shadow: inset 2px 2px 2px gray;
+}
+
+/* ================= TASKBAR & MENUS ================= */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 38px;
+    background: var(--win-gray);
+    border-top: 2px solid var(--white);
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    z-index: 99999;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    font-weight: bold;
+    font-size: 20px;
+    height: 100%;
+    cursor: pointer;
+    margin-right: 5px;
+    background: var(--win-gray);
+    box-shadow: inset 2px 2px white, inset -2px -2px black;
+}
+
+.start-btn:active,
+.start-btn.open {
+    box-shadow: inset 1px 1px black, inset -1px -1px white;
+    background: #dcdcdc;
+    padding-top: 4px;
+    padding-left: 10px;
+}
+
+.taskbar-items {
+    flex-grow: 1;
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+    padding-right: 5px;
+}
+
+.task-item {
+    height: 100%;
+    min-width: 120px;
+    max-width: 150px;
+    background: var(--win-gray);
+    box-shadow: inset 2px 2px white, inset -2px -2px black;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 5px;
+    cursor: pointer;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.task-item.active {
+    background: #e0e0e0;
+    box-shadow: inset 1px 1px black, inset -1px -1px white;
+    font-weight: bold;
+}
+
+.start-menu {
+    position: fixed;
+    bottom: 38px;
+    left: 3px;
+    width: 200px;
+    background: var(--win-gray);
+    display: none;
+    flex-direction: row;
+    z-index: 99998;
+    padding: 3px;
+}
+
+.start-menu.show {
+    display: flex;
+}
+
+.sidebar-logo {
+    background: linear-gradient(180deg, var(--win-blue), black);
+    width: 30px;
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: bold;
+    font-size: 24px;
+    padding: 5px;
+    letter-spacing: 2px;
+}
+
+.menu-items {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item {
+    padding: 8px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+
+.menu-item:hover {
+    background-color: var(--win-blue);
+    color: white;
+}
+
+/* ================= OVERLAYS & BOOT ================= */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Scanlines and RGB Shift */
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    z-index: 100000;
+}
+
+.boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #ccc;
+    z-index: 100001;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroOS v3.1</title>
+
+    <!-- Retro Pixel Font -->
+    <link
+        href="[https://fonts.googleapis.com/css2?family=VT323&display=swap](https://fonts.googleapis.com/css2?family=VT323&display=swap)"
+        rel="stylesheet">
+
+    <!-- Link to our Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- 'bg-animated' class sets the default wallpaper to the Cyber Grid -->
+
+<body id="mainBody" class="bg-animated">
+
+    <!-- Screen Effects -->
+    <div class="crt-overlay"></div>
+
+    <!-- Boot Sequence Screen -->
+    <div class="boot-screen" id="bootScreen">
+        <div style="color:white;">RETRO_BIOS (C) 1995 American Mega-trends</div>
+        <br>
+        <div>Main Processor: 486DX2-66MHz</div>
+        <div id="mem-check">Memory Test: 0K</div>
+        <br>
+        <div id="boot-lines"></div>
+        <br>
+        <div id="boot-cursor" style="display:none;">Starting RetroOS..._</div>
+    </div>
+
+    <!-- Desktop Icons Area -->
+    <div class="desktop" id="desktop">
+        <!-- Icon: About Me -->
+        <div class="icon" onclick="selectIcon(this)" ondblclick="openWindow('win-about')">
+            <div class="icon-img" style="color:#f2cd00;">📂</div>
+            <span class="icon-text">About Me</span>
+        </div>
+
+        <!-- Icon: Minesweeper -->
+        <div class="icon" onclick="selectIcon(this)" ondblclick="openWindow('win-mines')">
+            <div class="icon-img" style="color:black;">💣</div>
+            <span class="icon-text">Minesweeper</span>
+        </div>
+
+        <!-- Icon: Paint -->
+        <div class="icon" onclick="selectIcon(this)" ondblclick="openWindow('win-paint')">
+            <div class="icon-img">🎨</div>
+            <span class="icon-text">Paint.exe</span>
+        </div>
+
+        <!-- Icon: Notepad -->
+        <div class="icon" onclick="selectIcon(this)" ondblclick="openWindow('win-notepad')">
+            <div class="icon-img">📝</div>
+            <span class="icon-text">Notepad</span>
+        </div>
+
+        <!-- Icon: Skills -->
+        <div class="icon" onclick="selectIcon(this)" ondblclick="openWindow('win-skills')">
+            <div class="icon-img" style="color:navy;">💾</div>
+            <span class="icon-text">Skills</span>
+        </div>
+
+        <!-- Icon: Display Settings -->
+        <div class="icon" onclick="selectIcon(this)" ondblclick="openWindow('win-appearance')">
+            <div class="icon-img">🖥️</div>
+            <span class="icon-text">Display</span>
+        </div>
+
+        <!-- Icon: Trash -->
+        <div class="icon" onclick="selectIcon(this)">
+            <div class="icon-img">🗑️</div>
+            <span class="icon-text">Trash</span>
+        </div>
+    </div>
+
+    <!-- ================= WINDOWS ================= -->
+
+    <!-- Window: About Me -->
+    <div class="window outset" id="win-about" data-title="About Me" data-icon="📂"
+        style="top: 40px; left: 40px; width: 420px;">
+        <div class="title-bar" onmousedown="startDrag(event, 'win-about')">
+            <div class="title-bar-text"><span>ℹ️</span> About Me</div>
+            <div class="title-bar-controls">
+                <button onclick="minimizeWindow('win-about')">_</button>
+                <button onclick="closeWindow('win-about')">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div style="display:flex; gap:15px; margin-bottom:15px;">
+                <div class="inset"
+                    style="width:100px; height:120px; background:white; display:flex; align-items:center; justify-content:center;">
+                    <span style="font-size:60px;">👤</span>
+                </div>
+                <div>
+                    <h2 style="margin:0;">RetroOS User</h2>
+                    <p style="margin:5px 0; color:gray;">Full Stack Developer</p>
+                    <button class="outset" style="padding:5px 10px; cursor:pointer; margin-top:5px;">Contact Me</button>
+                </div>
+            </div>
+            <div class="inset" style="background:white; padding:10px; height:150px; overflow-y:scroll;">
+                <p>Welcome to v3.1 of my portfolio.</p>
+                <p>Check out the new animated wallpaper in Display Settings!</p>
+                <p>Go ahead, play a game of Minesweeper or draw something in Paint!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Window: Minesweeper -->
+    <div class="window outset" id="win-mines" data-title="Minesweeper" data-icon="💣"
+        style="top: 80px; left: 150px; display: none;">
+        <div class="title-bar" onmousedown="startDrag(event, 'win-mines')">
+            <div class="title-bar-text"><span>💣</span> Minesweeper</div>
+            <div class="title-bar-controls">
+                <button onclick="minimizeWindow('win-mines')">_</button>
+                <button onclick="closeWindow('win-mines')">X</button>
+            </div>
+        </div>
+        <div class="window-body" style="padding: 5px;">
+            <div class="minesweeper-header inset">
+                <div class="mine-counter" id="mine-timer">000</div>
+                <div class="mine-face outset" onclick="resetMinesweeper()" id="mine-face">😊</div>
+                <div class="mine-counter" id="mine-count">010</div>
+            </div>
+            <div class="mine-grid outset" id="mine-grid">
+                <!-- Grid generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Window: Paint -->
+    <div class="window outset" id="win-paint" data-title="Paint" data-icon="🎨"
+        style="top: 100px; left: 200px; width: 500px; display: none;">
+        <div class="title-bar" onmousedown="startDrag(event, 'win-paint')">
+            <div class="title-bar-text"><span>🎨</span> Paint - Untitled</div>
+            <div class="title-bar-controls">
+                <button onclick="minimizeWindow('win-paint')">_</button>
+                <button onclick="closeWindow('win-paint')">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="paint-tools outset">
+                <!-- Color Palette -->
+                <div class="color-btn active" style="background:black;" onclick="setColor('black', this)"></div>
+                <div class="color-btn" style="background:red;" onclick="setColor('red', this)"></div>
+                <div class="color-btn" style="background:blue;" onclick="setColor('blue', this)"></div>
+                <div class="color-btn" style="background:green;" onclick="setColor('green', this)"></div>
+                <div class="color-btn" style="background:yellow;" onclick="setColor('yellow', this)"></div>
+                <div class="color-btn" style="background:white;" onclick="setColor('white', this)"></div>
+            </div>
+            <div class="inset" style="padding:0; height:300px;">
+                <canvas id="paintCanvas" width="460" height="290" class="paint-canvas"></canvas>
+            </div>
+            <div style="margin-top:5px; text-align:right;">
+                <button onclick="clearCanvas()">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Window: Notepad -->
+    <div class="window outset" id="win-notepad" data-title="Notepad" data-icon="📝"
+        style="top: 120px; left: 250px; width: 400px; height: 300px; display: none;">
+        <div class="title-bar" onmousedown="startDrag(event, 'win-notepad')">
+            <div class="title-bar-text"><span>📝</span> Notepad</div>
+            <div class="title-bar-controls">
+                <button onclick="minimizeWindow('win-notepad')">_</button>
+                <button onclick="closeWindow('win-notepad')">X</button>
+            </div>
+        </div>
+        <div class="window-body" style="padding: 2px;">
+            <div style="margin-bottom:2px;">
+                <button style="font-size:14px;"
+                    onclick="alert('File saved to local storage (simulated).')">File</button>
+                <button style="font-size:14px;">Edit</button>
+            </div>
+            <textarea class="notepad-area inset" placeholder="Type here..."></textarea>
+        </div>
+    </div>
+
+    <!-- Window: Skills -->
+    <div class="window outset" id="win-skills" data-title="Skills" data-icon="📊"
+        style="top: 150px; left: 300px; display: none; width: 350px;">
+        <div class="title-bar" onmousedown="startDrag(event, 'win-skills')">
+            <div class="title-bar-text"><span>📊</span> Skills.xls</div>
+            <div class="title-bar-controls">
+                <button onclick="minimizeWindow('win-skills')">_</button>
+                <button onclick="closeWindow('win-skills')">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <table style="width:100%; border-collapse: collapse; background:white; border:2px solid gray;">
+                <tr style="background:#ddd; border-bottom:2px solid black;">
+                    <th style="text-align:left; padding:4px;">Skill</th>
+                    <th style="text-align:left; padding:4px;">Level</th>
+                </tr>
+                <tr>
+                    <td style="padding:4px;">HTML/CSS</td>
+                    <td style="padding:4px;">99%</td>
+                </tr>
+                <tr style="background:#eee;">
+                    <td style="padding:4px;">Pixel Art</td>
+                    <td style="padding:4px;">95%</td>
+                </tr>
+                <tr>
+                    <td style="padding:4px;">JavaScript</td>
+                    <td style="padding:4px;">90%</td>
+                </tr>
+                <tr style="background:#eee;">
+                    <td style="padding:4px;">Minesweeper</td>
+                    <td style="padding:4px;">120%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Window: Appearance Settings -->
+    <div class="window outset" id="win-appearance" data-title="Display" data-icon="🖥️"
+        style="top: 180px; left: 350px; width: 350px; display: none;">
+        <div class="title-bar" onmousedown="startDrag(event, 'win-appearance')">
+            <div class="title-bar-text"><span>🖥️</span> Display Properties</div>
+            <div class="title-bar-controls">
+                <button onclick="minimizeWindow('win-appearance')">_</button>
+                <button onclick="closeWindow('win-appearance')">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <p><strong>Desktop Background:</strong></p>
+            <div class="inset"
+                style="height:120px; background:white; margin-bottom:10px; display:flex; flex-direction:column; padding:5px; gap:5px; overflow-y:auto;">
+                <div style="cursor:pointer;" onclick="changeBg('teal')">🟦 Classic Teal</div>
+                <div style="cursor:pointer;" onclick="changeBg('black')">⬛ Hacker Black</div>
+                <div style="cursor:pointer;" onclick="changeBg('pattern')">🏁 Retro Pattern</div>
+                <div style="cursor:pointer;" onclick="changeBg('animated')">🌌 Cyber Grid (Animated)</div>
+            </div>
+            <div style="text-align:right;">
+                <button onclick="closeWindow('win-appearance')">OK</button>
+                <button onclick="closeWindow('win-appearance')">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SYSTEM MENUS ================= -->
+
+    <!-- Start Menu -->
+    <div class="start-menu outset" id="startMenu">
+        <div class="sidebar-logo">RETRO OS</div>
+        <div class="menu-items">
+            <div class="menu-item" onclick="openWindow('win-mines'); toggleStart()"><span>💣</span> Minesweeper</div>
+            <div class="menu-item" onclick="openWindow('win-paint'); toggleStart()"><span>🎨</span> Paint</div>
+            <div class="menu-item" onclick="openWindow('win-notepad'); toggleStart()"><span>📝</span> Notepad</div>
+            <div class="menu-item" onclick="openWindow('win-skills'); toggleStart()"><span>📊</span> Skills</div>
+            <div class="menu-item" onclick="openWindow('win-appearance'); toggleStart()"><span>🖥️</span> Settings</div>
+            <div class="menu-item" onclick="openWindow('win-about'); toggleStart()"><span>📂</span> About</div>
+            <hr style="width: 90%; border: 0; border-top: 1px solid gray; border-bottom: 1px solid white;">
+            <div class="menu-item" onclick="alert('It is now safe to turn off your computer.');"><span>🔴</span> Shut
+                Down</div>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <div class="start-btn" id="startBtn" onclick="toggleStart()">
+            <span style="font-size: 20px;">🪟</span> Start
+        </div>
+        <div class="taskbar-divider" style="width:2px; margin:0 5px;"></div>
+
+        <!-- Taskbar Tabs (Populated by JS) -->
+        <div class="taskbar-items" id="taskbarItems"></div>
+
+        <div class="taskbar-divider" style="width:2px; margin:0 5px;"></div>
+        <div class="tray inset">
+            <span id="clock">12:00 PM</span>
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
